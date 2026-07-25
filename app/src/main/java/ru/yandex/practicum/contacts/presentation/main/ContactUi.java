@@ -6,8 +6,10 @@ import java.util.List;
 
 import ru.yandex.practicum.contacts.model.ContactType;
 
-public class ContactUi {
+import ru.yandex.practicum.contacts.presentation.base.ListDiffInterface; // импортируем интерфейс
 
+public class ContactUi implements ListDiffInterface<ContactUi> { // добавил реализацию нашего интерфейса
+                                                                 // указал ListDiffInterface<ContactUi>, чтобы принималось именно ContactUi, а не абстрактный объект
     private final String name;
     private final String phone;
     private final String photo;
@@ -61,5 +63,10 @@ public class ContactUi {
         result = 31 * result + photo.hashCode();
         result = 31 * result + types.hashCode();
         return result;
+    }
+
+    @Override
+    public boolean theSameAs(ContactUi other) { // Реализация метода из интерфейса
+        return this.hashCode() == other.hashCode(); // как сказано в методичке используется this (текущий объект), и newItem как other
     }
 }
